@@ -7,7 +7,7 @@ setup(
     name="docset",
     version="1.0.0",
     author="DocSet Open Source Team",
-    author_email="opensource@docset.in",
+    author_email="Support@docset.in",
     description="A privacy-first, offline-capable document processing engine for Government Exams (SSC, UPSC).",
     long_description=long_description,
     long_description_content_type="text/markdown",
