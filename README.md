@@ -1,32 +1,57 @@
-# SSC & UPSC Photo Resizer Utility (Python)
+# DocSet Core 🛠️
 
-A collection of Python scripts to help developers and students process documents for Indian Government Exams (SSC CGL, UPSC CSE, NEET, IBPS).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-## 🧰 Included Tools
+**The Open Source Engine powering [DocSet.in](https://docset.in)**
 
-1.  **`date_stamper.py`**: Automatically adds Candidate Name & Date of Photo (DOP) on images for **SSC CGL/CHSL** and **NEET** applications.
-2.  **`signature_cleaner.py`**: Removes gray backgrounds from phone scans to create transparent, high-contrast signatures.
-3.  **`kruti_converter.py`**: Utility to convert legacy **Kruti Dev 010 (Hindi)** text to Unicode/Mangal font.
-4.  **`pdf_reducer.py`**: Logic for compressing large PDF application forms to under 200KB.
+`docset-core` is a robust, privacy-first Python library designed for processing Indian Government Exam documents. It provides optimized algorithms for resizing, compressing, and formatting assets according to strict specifications (SSC, UPSC, IBPS, NEET).
 
-## 🚀 Instant Online Version (No Code Required)
+## 🚀 Features
 
-For non-developers, we have hosted these tools online (Client-Side, Privacy First):
+*   **SSC/UPSC Resizer:** Intelligently resizes images to `3.5cm x 4.5cm` while maintaining aspect ratio via padding.
+*   **Signature Cleaner:** Removes gray backgrounds and enhances contrast for scanned signatures.
+*   **Date Stamper:** Programmatically adds "Name vs Date of Photo" overlays for UPSC IAS forms.
+*   **Kruti Dev Converter:** Translates legacy Hindi font encodings to Unicode.
+*   **PDF Optimizer:** Reduces file size by stripping metadata and downsampling (simulated in CLI).
 
-*   **SSC Photo Resizer:** [https://docset.in/resize/ssc-cgl/](https://docset.in/resize/ssc-cgl/)
-*   **UPSC Photo Resizer:** [https://docset.in/resize/upsc-ias/](https://docset.in/resize/upsc-ias/)
-*   **Signature Cleaner:** [https://docset.in/all-tools/sig-cleaner/](https://docset.in/all-tools/sig-cleaner/)
-*   **Hindi Font Converter:** [https://docset.in/all-tools/devlys-to-unicode/](https://docset.in/all-tools/devlys-to-unicode/)
-*   **PDF Utility:** [https://docset.in/pdf-tools/](https://docset.in/pdf-tools/)
-
-## Usage
+## 📦 Installation
 
 ```bash
-# Add Date to Photo
-python date_stamper.py --image photo.jpg --name "Amit Kumar"
-
-# Clean Signature
-python signature_cleaner.py my_sign.jpg
+pip install docset
 ```
 
-License: MIT
+## 💻 Usage
+
+### 1. Auto-Resize for SSC CGL
+```python
+from docset import date_stamper
+
+# Add Name & Date to a photo
+date_stamper.process_image(
+    input_path="photo.jpg",
+    name="Rahul Kumar",
+    date="01-01-2025"
+)
+```
+
+### 2. Clean a Scanned Signature
+```python
+from docset import signature_cleaner
+
+# Remove background noise
+signature_cleaner.clean_signature("raw_scan.jpg", output_path="clean_sig.jpg")
+```
+
+## 🛡️ Privacy Architecture
+This library is designed for **Client-Side** or **Local** execution.
+*   No telemetry.
+*   No cloud dependencies.
+*   zero-retention processing.
+
+## 🤝 Contributing
+We welcome contributions! Please see `CONTRIBUTING.md` for details.
+
+## 📄 License
+MIT License. See `LICENSE` for details.
